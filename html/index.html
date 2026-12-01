@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Redline Winch</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="wrap" class="hidden">
+  <div id="panel">
+    <header>
+      <svg class="logo" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" fill="none" stroke="#ff2d3d" stroke-width="3"/><path d="M24 24 L36 12" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="24" r="4" fill="#ff2d3d"/></svg>
+      <div class="brand"><b>REDLINE</b><span>WINCH</span></div>
+      <div class="plate" id="plate">--------</div>
+      <button id="close" title="Close (Esc)"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </header>
+
+    <section class="status">
+      <svg class="drum" viewBox="0 0 120 80">
+        <rect x="8" y="22" width="16" height="36" rx="3" class="body"/>
+        <rect x="96" y="22" width="16" height="36" rx="3" class="body"/>
+        <rect x="24" y="26" width="72" height="28" rx="4" class="spool"/>
+        <g class="wraps" id="wraps"></g>
+        <path id="cableOut" d="M96 40 H118" class="cable"/>
+      </svg>
+      <div class="stat">
+        <label>Winch</label>
+        <b id="sInstalled">Not installed</b>
+        <label>Cable</label>
+        <b id="sCable">Stowed</b>
+      </div>
+      <div class="len">
+        <b id="sLen">--</b><span>m</span>
+        <div class="bar"><i id="sBar"></i></div>
+        <small id="sMax">of -- m</small>
+      </div>
+    </section>
+
+    <section id="remote" class="card hidden">
+      <h2>Remote</h2>
+      <div class="remote">
+        <button class="hold in" data-mode="in"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Reel in<small>hold</small></button>
+        <button class="hold out" data-mode="out"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg>Reel out<small>hold</small></button>
+      </div>
+      <button id="release" class="ghost">Release hook</button>
+    </section>
+
+    <section id="settings" class="card hidden">
+      <h2>Settings</h2>
+      <div class="slider">
+        <label>Winch speed <b id="vSpeed">--</b></label>
+        <input type="range" id="speed">
+      </div>
+      <div class="slider">
+        <label>Cable length <b id="vCable">--</b></label>
+        <input type="range" id="cable">
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Install</h2>
+      <div class="row">
+        <button id="place" class="primary">Place winch</button>
+        <button id="remove" class="ghost danger hidden">Remove</button>
+      </div>
+      <p id="why" class="why hidden"></p>
+    </section>
+
+    <footer>
+      <span><kbd>E</kbd> at the winch to pull the cable out</span>
+      <span><kbd id="kIn">PAGE UP</kbd> / <kbd id="kOut">PAGE DOWN</kbd> reel</span>
+      <span><kbd>G</kbd> drop hook</span>
+    </footer>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
